@@ -1,0 +1,1 @@
+`-` Image gradients, Canny edge detection
