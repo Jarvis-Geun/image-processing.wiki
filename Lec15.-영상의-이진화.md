@@ -1,0 +1,1 @@
+`-` Image binarization, Otsu's method, local adaptive thresholding
