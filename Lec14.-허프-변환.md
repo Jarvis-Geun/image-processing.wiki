@@ -34,9 +34,9 @@
 - `rho` : 축적 배열에서 rho 값의 간격, 1.0일 경우 1픽셀 간격으로 표현
 - `theta` : 축적 배열에서 theta 값의 간격, np.pi / 180일 경우 1도 간격으로 표현
 - `threshold` : 축적 배열에서 직선으로 판단한 임계값
-- lines : 직선 파라미터(rho, theta) 정보를 담고 있는 numpy.ndarray, shape=(N, 1, 2), dtype=numpy.float32
-- srn, stn : 멀티 스케일 허프 변환에서 rho 해상도와 theta 해상도를 나누는 값, 기본값은 0을 사용할 경우 일반 허프 변환 수행
-- min_theta, max_theta : 검출할 선분의 최소, 최대 theta 값
+- `lines` : 직선 파라미터(rho, theta) 정보를 담고 있는 numpy.ndarray, shape=(N, 1, 2), dtype=numpy.float32
+- `srn, stn` : 멀티 스케일 허프 변환에서 rho 해상도와 theta 해상도를 나누는 값, 기본값은 0을 사용할 경우 일반 허프 변환 수행
+- `min_theta, max_theta` : 검출할 선분의 최소, 최대 theta 값
 
 ### cv2.HoughLinesP(parameter)  
 ➡️ 확률적 허프 변환을 이용한 직선 검출 함수
@@ -44,9 +44,37 @@
 - `rho` : 축적 배열에서 rho 값의 간격, 1.0일 경우 1픽셀 간격으로 표현
 - `theta` : 축적 배열에서 theta 값의 간격, np.pi / 180일 경우 1도 간격으로 표현
 - `threshold` : 축적 배열에서 직선으로 판단한 임계값
-- lines : 선분의 시작과 끝 좌표(x1, y1, x2, y2) 정보를 담고있는 numpy.ndarray, shape=(N, 1, 4), dtype=numpy.int32
-- minLineLength : 검출할 선분의 최소 길이
-- maxLineGap : 하나의 직선으로 간주할 엣지들의 최대 점 간격
+- `lines` : 선분의 시작과 끝 좌표(x1, y1, x2, y2) 정보를 담고있는 numpy.ndarray, shape=(N, 1, 4), dtype=numpy.int32
+- `minLineLength` : 검출할 선분의 최소 길이
+- `maxLineGap` : 하나의 직선으로 간주할 엣지들의 최대 점 간격
 
 ### 실습 예제
-- [github]()
+- [lec14_HoughLinesP.py](https://github.com/Jarvis-Geun/image-processing/blob/main/lec14_HoughLinesP.py)
+
+<br>
+
+## 허프 변환 : 원 검출
+![image](https://user-images.githubusercontent.com/89339223/172162495-73cba82a-a03b-4136-ad46-2246cda09a55.png)  
+`-` 원의 방정식
+- 파라미터 a, b, c에 대한 3차원 축적 공간을 구성할 경우, 처리시간이 너무 오래 걸리게 됨
+- 이를 보완하기 위하여, 원의 중심을 먼저 찾고 반지름을 검출하는 Hough gradient method를 사용함
+
+`-` Hough gradient method
+- 입력영상과 동일한 2차원 평명 공간에서 축적 영상을 생성
+- 엣지 픽셀에서 gradient를 계산하고, gradient 방향으로 직선을 그리면서 값을 누적
+- 원의 중심을 먼저 찾고, 적절한 반지름의 크기를 검출
+- 여러 개의 동심원을 검출하지 못한다는 단점 존재  
+<img src='https://user-images.githubusercontent.com/89339223/172162804-9bbd32f9-2438-4db5-8de7-719b09328be0.png' width=200>
+
+<br>
+
+### cv2.HoughCircles(parameter)
+- `image` : 입력 영상 (엣지 영상이 아닌 일반 영상)  
+➡️ 원 검출 함수는 엣지 픽셀에서 `그래디언트를 계산`해야 하기 때문에, 함수 내부에서 canny edge detection을 수행함
+- `method` : OpenCV 4.2 이하에서는 `cv2.HOUGH_GRADIENT`만 지정 가능
+- `dp` : 입력 영상과 축적 배열의 크기 비율, 1이면 동일 크기, 2이면 축적 배열의 가로 / 세로 크기가 입력 영상의 절반
+- `minDist` : 검출된 원 중심점들의 최소 거리
+- `circles` : (cx, cy, r) 정보를 담은 numpy.ndarray, shape=(1, N, 3), dtype=numpy.float32
+- `param1` : canny edge detection 과정에 사용되는 높은 임계값
+- `param2` : 축적 배열에서 원 검출을 위한 임계값
+- `minRadius, maxRadius` : 검출할 원의 최소 / 최대 반지름 길이
