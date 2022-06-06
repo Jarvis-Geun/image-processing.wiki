@@ -78,3 +78,8 @@
 - `param1` : canny edge detection 과정에 사용되는 높은 임계값
 - `param2` : 축적 배열에서 원 검출을 위한 임계값
 - `minRadius, maxRadius` : 검출할 원의 최소 / 최대 반지름 길이
+
+<br>
+
+### 실습 예제
+- [lec14_HoughCircles.py](https://github.com/Jarvis-Geun/image-processing/blob/main/lec14/lec14_HoughCircles.py)
