@@ -26,8 +26,27 @@
 
 ## Code
 - [허프 변환](https://opencv-python.readthedocs.io/en/latest/doc/25.imageHoughLineTransform/imageHoughLineTransform.html)
+- [OpenCV docs](https://docs.opencv.org/3.4/dd/d1a/group__imgproc__feature.html#:~:text=%E2%97%86-,HoughLines(),-void%20cv%3A%3AHoughLines)
 
-### cv2.HoughLines(parameter)
-- image : 입력 엣지 영상 (canny edge detector의 출력 영상)
-- rho : 축적 배열에서 rho 값의 간격, 1.0일 경우 1픽셀 간격으로 표현
-- theta : 축적 배열에서 
+### cv2.HoughLines(parameter)  
+➡️ 허프 변환을 이용한 직선 검출 함수
+- `image` : 입력 엣지 영상 (canny edge detector의 출력 영상)
+- `rho` : 축적 배열에서 rho 값의 간격, 1.0일 경우 1픽셀 간격으로 표현
+- `theta` : 축적 배열에서 theta 값의 간격, np.pi / 180일 경우 1도 간격으로 표현
+- `threshold` : 축적 배열에서 직선으로 판단한 임계값
+- lines : 직선 파라미터(rho, theta) 정보를 담고 있는 numpy.ndarray, shape=(N, 1, 2), dtype=numpy.float32
+- srn, stn : 멀티 스케일 허프 변환에서 rho 해상도와 theta 해상도를 나누는 값, 기본값은 0을 사용할 경우 일반 허프 변환 수행
+- min_theta, max_theta : 검출할 선분의 최소, 최대 theta 값
+
+### cv2.HoughLinesP(parameter)  
+➡️ 확률적 허프 변환을 이용한 직선 검출 함수
+- `image` : 입력 엣지 영상 (canny edge detector의 출력 영상)
+- `rho` : 축적 배열에서 rho 값의 간격, 1.0일 경우 1픽셀 간격으로 표현
+- `theta` : 축적 배열에서 theta 값의 간격, np.pi / 180일 경우 1도 간격으로 표현
+- `threshold` : 축적 배열에서 직선으로 판단한 임계값
+- lines : 선분의 시작과 끝 좌표(x1, y1, x2, y2) 정보를 담고있는 numpy.ndarray, shape=(N, 1, 4), dtype=numpy.int32
+- minLineLength : 검출할 선분의 최소 길이
+- maxLineGap : 하나의 직선으로 간주할 엣지들의 최대 점 간격
+
+### 실습 예제
+- [github]()
