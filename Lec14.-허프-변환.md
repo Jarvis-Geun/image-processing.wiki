@@ -24,7 +24,6 @@
 
 <br>
 
-## Code
 - [허프 변환](https://opencv-python.readthedocs.io/en/latest/doc/25.imageHoughLineTransform/imageHoughLineTransform.html)
 - [OpenCV docs](https://docs.opencv.org/3.4/dd/d1a/group__imgproc__feature.html#:~:text=%E2%97%86-,HoughLines(),-void%20cv%3A%3AHoughLines)
 
