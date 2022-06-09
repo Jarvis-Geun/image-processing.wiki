@@ -206,7 +206,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-![sudoku_src](https://user-images.githubusercontent.com/89339223/172867402-d904c97d-4cf1-4bd1-b06a-866770e6533a.jpg)
+<img src="https://user-images.githubusercontent.com/89339223/172867402-d904c97d-4cf1-4bd1-b06a-866770e6533a.jpg" width=400>
 
-![sudoku_dst](https://user-images.githubusercontent.com/89339223/172867394-63d3342c-58db-4908-ad16-86eda7ec0ce0.jpg)
+<img src="https://user-images.githubusercontent.com/89339223/172867394-63d3342c-58db-4908-ad16-86eda7ec0ce0.jpg" width=400>
 
