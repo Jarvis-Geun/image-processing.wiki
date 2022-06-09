@@ -107,6 +107,7 @@ Time taken = 0.00067329 ...
 - 2번 클래스의 가중치 범위 ➡️ `i=t+1부터 L-1까지`
 
 `-` Otsu threshold
+
 ![image](https://user-images.githubusercontent.com/89339223/172854359-bfb74320-eae4-407d-bd42-d318dfb6b49b.png)
 
 `-` Within-class variance의 최소화 = Between-class variance의 최대화
@@ -179,3 +180,33 @@ print("otsu's threshold:", th)  # 131
 - `thresholdType` : cv2.THRESH_BINARY 또는 cv2.THRESH_BINARY_INV
 - `blockSize` : 블록 크기, 3 이상의 홀수
 - `C` : 블록 내 평균 값 또는 블록 내 가중 평균값에서 뺄 값, (x, y) 픽셀의 임계값으로 `T(x, y) = mu(x, y) - C`를 사용
+
+`-` Locally adaptive thresholding 기법의 활용 예시
+```python
+import cv2
+
+src = cv2.imread("sources/lec15/lec15_sudoku.jpg", cv2.IMREAD_GRAYSCALE)
+
+def on_trackbar(pos):
+    bsize = pos
+    if bsize % 2 == 0:
+        bsize = bsize - 1
+    if bsize < 3:
+        bsize = 3
+    
+    dst = cv2.adaptiveThreshold(src, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                            cv2.THRESH_BINARY, bsize, 5)
+    cv2.imshow("dst", dst)    
+
+cv2.imshow("src", src)
+cv2.namedWindow("dst")
+cv2.createTrackbar("Block Size", "dst", 0, 200, on_trackbar)
+cv2.setTrackbarPos("Block Size", "dst", 11)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+![sudoku_src](https://user-images.githubusercontent.com/89339223/172867402-d904c97d-4cf1-4bd1-b06a-866770e6533a.jpg)
+
+![sudoku_dst](https://user-images.githubusercontent.com/89339223/172867394-63d3342c-58db-4908-ad16-86eda7ec0ce0.jpg)
+
