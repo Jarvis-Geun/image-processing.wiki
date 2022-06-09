@@ -146,3 +146,36 @@ print("otsu's threshold:", th)  # 131
 - 사람의 눈은 관심 영역(픽셀) 주변과의 `상대적인 밝기 차이`에 민감함
 - 지역 이진화(local adaptive thresholding)이란, `주변 영역의 밝기를 반영`하여 `지역마다 다른` threshold 값을 이용하는 기법을 의미함  
 ➡️ 균일하지 않은 조명 환경에서 촬영된 영상의 이진화에 적합
+
+`-` 균일하지 않은 조명의 영향을 고려하기 위한 방법 1
+- 불균일한 조명 성분을 보상한 뒤, 전역 이진화 수행  
+➡️ Surface Fitting ➡️ Shading Compensation ➡️ Global Thresholding
+
+![image](https://user-images.githubusercontent.com/89339223/172863295-0e5e3c44-476e-496f-8168-baf231223a06.png)
+
+![image](https://user-images.githubusercontent.com/89339223/172863788-f2f2edb8-6c08-401d-a012-ff7f25ffb276.png)
+
+`-` 균일하지 않은 조명의 영향을 고려하기 위한 방법 2
+- 윈도우를 설정하여 영역별로 이진화를 수행
+
+![image](https://user-images.githubusercontent.com/89339223/172864072-704e833b-46c3-44a4-81e9-f8c1b67ebb89.png)
+
+- 윈도우 크기, 형태, overlap 정도 등의 다양한 파라미터가 있음
+- 윈도우 안에 `배경 또는 객체만 존재`할 경우, `잘못된 이진화`가 될 수 있음
+
+`-` 균일하지 않은 조명의 영향을 고려하기 위한 방법 3
+- 주변 영역에서의 밝기 평균을 threshold 값에 반영
+- `픽셀마다 주변 밝기를 반영한` 다른 threshold 값을 적용
+
+![image](https://user-images.githubusercontent.com/89339223/172864552-afc54510-2868-45e4-b55d-8b34a36529d3.png)
+
+`-` Locally adaptive thresholding 기법의 활용
+- 입력 영상을 작은 영역들로 나누고, 각 영역에서 임계값(threshold value)들을 계산하여 적용
+
+`-` cv2.adaptiveThreshold(parameter)
+- `src` : 입력 영상, 그레이 스케일 영상
+- `maxValue` : 임계값 함수 최댓값, 보통 255로 지정
+- `adaptiveMethod` : 블록 평균 계산 방법, cv2.ADAPTIVE_THRESH_MEAN_C는 `산술 평균`, cv2.ADAPTIVE_THRESH_GAUSSIAN_C는 `가우시안 가중치 평균`을 사용
+- `thresholdType` : cv2.THRESH_BINARY 또는 cv2.THRESH_BINARY_INV
+- `blockSize` : 블록 크기, 3 이상의 홀수
+- `C` : 블록 내 평균 값 또는 블록 내 가중 평균값에서 뺄 값, (x, y) 픽셀의 임계값으로 `T(x, y) = mu(x, y) - C`를 사용
