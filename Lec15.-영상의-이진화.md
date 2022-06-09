@@ -19,7 +19,7 @@
 
 `-` 그레이스케일 영상의 이진화
 
-<img src="https://user-images.githubusercontent.com/89339223/172845505-98c49fb3-b0b1-4ed1-b5f4-f361b50f7b75.png" width=200>
+<img src="https://user-images.githubusercontent.com/89339223/172845505-98c49fb3-b0b1-4ed1-b5f4-f361b50f7b75.png" width=500>
 
 - T : 임계값, 문턱치, threshold
 - 목적에 따라 다른 임계값이 사용되며, 임계값을 기준으로 0 또는 255(1)의 값을 매핑함
