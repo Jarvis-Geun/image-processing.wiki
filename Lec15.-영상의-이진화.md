@@ -83,4 +83,6 @@ Time taken = 0.00067329 ...
 - `dst` : 출력 영상, src와 동일 크기, 동일 타입, 같은 채널 수
 
 `-` cv2.threshold() 함수 동작 타입
+
 ![image](https://user-images.githubusercontent.com/89339223/172849667-d91fb663-1e02-4bcc-adc0-cf2ba2395845.png)
+
