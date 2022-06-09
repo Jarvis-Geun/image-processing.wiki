@@ -86,3 +86,63 @@ Time taken = 0.00067329 ...
 
 ![image](https://user-images.githubusercontent.com/89339223/172849667-d91fb663-1e02-4bcc-adc0-cf2ba2395845.png)
 
+<br>
+
+## Otsu's method
+- 입력 영상이 배경(background)과 객체(object) 두 영역으로 구성되어 있다고 가정 ➡️ `bimodal histogram`
+- 임계값 T에 의해 나눠지는 `두 픽셀 분포 그룹의 분산이 최소`가 되는 T 값을 선택
+- 일종의 최적화 알고리즘(optimization problem)으로 이해할 수 있음
+
+![image](https://user-images.githubusercontent.com/89339223/172852882-55856a7d-27bc-4310-8852-92273a419eb9.png)
+
+`-` Within-class variance
+- [참고1](https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=kyoungseop&logNo=140125827404)
+- [참고2](https://www.quora.com/What-is-within-class-variance-between-class-and-total-class-variance-in-digital-image-processing)
+
+![image](https://user-images.githubusercontent.com/89339223/172853749-cd754aba-f17e-416e-93d2-c8b1faff6a42.png)
+
+![image](https://user-images.githubusercontent.com/89339223/172854075-d5d5f781-f37a-45b1-8cdd-5702da747c23.png)
+
+- 1번 클래스의 가중치 범위 ➡️ `i=0부터 t까지`
+- 2번 클래스의 가중치 범위 ➡️ `i=t+1부터 L-1까지`
+
+`-` Otsu threshold
+![image](https://user-images.githubusercontent.com/89339223/172854359-bfb74320-eae4-407d-bd42-d318dfb6b49b.png)
+
+`-` Within-class variance의 최소화 = Between-class variance의 최대화
+
+![image](https://user-images.githubusercontent.com/89339223/172854724-da3111df-7daf-4e7f-818b-13684eec9db5.png)
+
+- 모든 t 값에 대하여 최적의 T를 구하므로 `처리속도가 느림`
+- `점화식(recursion)`을 이용하면 모든 t에 대해서 평균을 계산하지 않아도 되므로 `처리속도가 빠름`
+
+![image](https://user-images.githubusercontent.com/89339223/172860771-57cfccd0-f92b-4daf-9ecc-a890bfe00c8e.png)
+
+`-` Otsu's method 적용 예시
+```python
+src = cv2.imread("sources/lec15/lec15_rice.png", cv2.IMREAD_GRAYSCALE)
+
+th, dst = cv2.threshold(src, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+print("otsu's threshold:", th)  # 131
+```
+
+![image](https://user-images.githubusercontent.com/89339223/172862014-9d26cfdb-8b37-4b61-8c44-05fba2de5cba.png)
+
+- 영상의 아래 부분과 같이 전역 임계값(global threshold value)을 이용할 경우, 배경의 밝기에 변화가 있을 때, 이진화가 잘못되는 경우가 있음
+
+`-` Otsu's method가 적합하지 않은 경우
+- 영상의 히스토그램이 bimodal이 아닌 영상
+
+![image](https://user-images.githubusercontent.com/89339223/172862479-40dc85bd-653d-4eee-8254-1882027dc5f9.png)
+
+![image](https://user-images.githubusercontent.com/89339223/172862440-62eca37e-a9e2-430d-b8f9-b414ba9be9a0.png)
+
+- 배경의 밝기가 일관되지 못한 영상
+
+<br>
+
+## Locally adaptive thresholding
+`-` 지역 이진화의 필요성
+- 사람의 눈은 관심 영역(픽셀) 주변과의 `상대적인 밝기 차이`에 민감함
+- 지역 이진화(local adaptive thresholding)이란, `주변 영역의 밝기를 반영`하여 `지역마다 다른` threshold 값을 이용하는 기법을 의미함  
+➡️ 균일하지 않은 조명 환경에서 촬영된 영상의 이진화에 적합
