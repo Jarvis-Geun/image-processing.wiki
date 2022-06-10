@@ -58,3 +58,62 @@ retval, labels, stats, centroids = cv2.connectedComponentsWithStats(src)
 - 3번 객체의 개수가 14가 아니라 13인 것 같음
 
 ### 키보드 영상에서 문자 영역 분할 예제
+```python
+import cv2
+
+src = cv2.imread("sources/lec17/lec17_keyboard.bmp", cv2.IMREAD_GRAYSCALE)
+
+_, src_bin = cv2.threshold(src, 0, 255, cv2.THRESH_OTSU)
+cnt, labels, stats, centroids = cv2.connectedComponentsWithStats(src_bin)
+
+dst = cv2.cvtColor(src, cv2.COLOR_GRAY2BGR)
+
+for i in range(1, cnt):
+    (x, y, w, h, area) = stats[i]
+
+    if area < 20:
+        continue
+
+    cv2.rectangle(dst, (x, y, w, h), (0, 255, 255))
+
+cv2.imshow("src", src)
+cv2.imshow("src_bin", src_bin)
+cv2.imshow("dst", dst)
+
+cv2.waitKey(0)
+```
+
+![image](https://user-images.githubusercontent.com/89339223/173031901-11dd54c7-e9be-48fc-8c95-68b56fb33945.png)
+
+<br>
+
+## 외곽선 검출
+### 외곽선 검출이란?
+- 블랍의 외곽선 좌표들을 찾는 방법
+- 외곽선은 contour라고도 불리며, connectivity 정보를 포함한다는 점에서 경계(edge)와 다름
+- Contour detection, countour tracking, boundary tracking 등의 용어로 불리기도 함
+- 옵션을 주는 방법에 따라서 블랍의 `바깥쪽`과 `안쪽` 외곽선들을 `계층 구조`로 표현 가능
+
+### 외곽선 객체 하나의 표현 방법
+- 데이터 타입 : numpy.ndarray
+- shape=(K, 1, 2) (K는 외곽선 좌표 개수)
+- dtype=numpy.int32
+
+### 여러 외곽선 표현 방법
+- 객체 하나의 외곽선을 원소들로 가지는 리스트
+- 리스트의 길이는 전체 외곽선 개수
+
+### 외곽선 검출 함수
+`-` cv2.findContours(parameter)
+- `image` : 입력 영상, non-zero 픽셀을 객체로 간주함
+- `mode` : 외곽선 검출 모드, `cv2.RETR_`로 시작하는 상수
+- `method` : 외곽선 근사화 방법, `cv2.CHAIN_APPROX_`로 시작하는 상수
+- `contours` : 검출된 외곽선 좌표, numpy.ndarray로 구성된 리스트  
+contours[i].shape=(K, 1, 2), contours[i].dtype=numpy.int32
+- `hierachy` : 외곽선 계층 정보, numpy.ndarray.shape=(1, N, 4), dtype=numpy.int32  
+hierarchy[0, i, 0]~hierarchy[0, i, 3]이 순서대로 next, prev, child, parent 외곽선 인덱스를 가리킴  
+child는 대표값 하나만 가짐, 해당 외곽선이 없을 경우 -1
+
+![image](https://user-images.githubusercontent.com/89339223/173033359-d2c471cc-2ff8-4dc6-8f58-e2971df7d976.png)
+
+### 외곽선 검출 함수의 `mode` 옵션
