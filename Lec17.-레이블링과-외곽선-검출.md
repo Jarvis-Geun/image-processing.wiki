@@ -50,3 +50,11 @@
 - `ltype` : labels 타입, cv2.CV_32S 또는 cv2.CV_16S, 기본값은 cv2.CV_32S
 
 ### cv2.connectedComponentsWithStats 실행 결과 예시
+retval, labels, stats, centroids = cv2.connectedComponentsWithStats(src)
+
+![image](https://user-images.githubusercontent.com/89339223/173028402-ffdb718f-d2e5-4110-a079-6f0e3c1a0947.png)
+
+- 배경의 개수가 38이 아니라 40인 것 같음
+- 3번 객체의 개수가 14가 아니라 13인 것 같음
+
+### 키보드 영상에서 문자 영역 분할 예제
