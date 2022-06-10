@@ -41,3 +41,12 @@
 - `Retval` : 객체 개수, N을 반환하면 0부터 N-1까지의 레이블이 존재하며, 0은 배경을 의미함  
 ➡️ `실제 흰색 블랍의 수는 N-1개`
 
+### 블랍의 정보를 함께 반환하는 레이블링 함수
+`-` cv2.connectedComponentsWithStats(parameter)
+- `image` : 8비트 1채널 영상
+- `labels`: 레이블 맵 행렬, 입력영상과 같은 크기, `numpy.ndarray`
+- `stats` : 각 블랍의 바운딩 박스와 픽셀 개수 정보를 담은 행렬, numpy.ndarray.shape=(N, 5), dtype=numpy.int32
+- `Centroids` : 각 블랍의 무게 중심 위치 정보를 담은 행렬, numpy.ndarray.shape=(N, 2), dtype=numpy.float64
+- `ltype` : labels 타입, cv2.CV_32S 또는 cv2.CV_16S, 기본값은 cv2.CV_32S
+
+### cv2.connectedComponentsWithStats 실행 결과 예시
